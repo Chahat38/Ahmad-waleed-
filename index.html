@@ -389,10 +389,11 @@
     <div class="section-head">
       <span class="tag">04 / PROOF OF WORK</span>
       <h2>Certificates <em>&amp; Awards</em></h2>
-      <p>Six verified credentials locked in an auto-rotating 3D ring; every angle shows a credential face, plus recognitions from XR Creator Con 2026 and MIT Reality Hack 2026.</p>
+      <p>Six verified credentials arranged on a scroll-driven 3D helix; climb the spiral to inspect each one, plus recognitions from XR Creator Con 2026 and MIT Reality Hack 2026.</p>
     </div>
 
-    <div class="xp-stage cert-stage" id="certStage">
+    <div class="helix-scroll" id="certScroll">
+      <div class="xp-stage cert-stage" id="certStage">
       <div class="xp-floor" aria-hidden="true"></div>
       <div class="xp-ring" id="certRing">
       <div class="xp-card cert-face" data-detail-title="PMP Training" data-detail-tag="2025 · Project Management Institute prep" data-detail-img="/src/assets/Certificate &voluntering/pmp.png" data-detail-link="" data-detail-cred-id="AW-PMP-2025-001" data-detail-issued="2025" data-detail-url="" data-detail-body="Covers the PMBOK framework: initiating, planning, executing, monitoring and closing.||Prepares for the PMP exam with a focus on Agile and hybrid delivery models, which map directly onto sprint-based XR builds.">
@@ -462,13 +463,18 @@
         </div>
       </div>
 
-      <div class="xp-hud" aria-hidden="true">
-        <div class="xp-counter"><b id="certIndex">01</b><span>/ 06</span></div>
-        <div class="xp-dots" id="certDots"></div>
-        <span class="xp-hud-tag">// AUTO 360° LOOP</span>
-      </div>
       </div>
 
+      <span class="helix-hint" id="certHint">Scroll to climb the spiral</span>
+      <div class="helix-info" aria-live="polite">
+        <div class="helix-count" id="certCount"></div>
+        <h3 class="helix-caption" id="certCaption"></h3>
+        <p class="helix-sub" id="certSub"></p>
+        <button class="helix-cta" id="certViewBtn" type="button">View credential <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="helix-rail" aria-hidden="true"><i id="certFill"></i></div>
+      <nav class="helix-dots" id="certDots" aria-label="Certificates"></nav>
+      </div>
     </div>
 
     <span class="awards-hud-tag">[ RECOGNITION LOG ]</span>

@@ -1,4 +1,4 @@
-/* ============ BASE ============ */
+﻿/* ============ BASE ============ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -1088,182 +1088,202 @@ main section { position: relative; }
 }
 .xp-entry-body:hover .t-tags span { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 
-/* ============ CERTIFICATES — 3D RING ============ */
+/* ============ CERTIFICATES — SCROLL-DRIVEN HELIX ============
+   Same orange/theme palette as the rest of the site. Cards climb a
+   3D spiral on scroll; no pinning, no section overlap. */
+#certificate .helix-scroll { position: relative; height: 620vh; }
+
+.cert-stage {
+  position: sticky; top: 0;
+  width: 100%; height: 100vh; min-height: 560px;
+  max-width: none; margin: 0;
+  display: block; overflow: hidden;
+  perspective: 1500px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, var(--accent-soft), transparent 70%),
+    var(--bg2);
+  box-shadow: var(--shadow-md);
+  isolation: isolate;
+}
+.cert-stage .xp-floor {
+  display: block; left: 50%; bottom: 6%;
+  width: min(820px, 90vw); height: 180px;
+  background:
+    radial-gradient(ellipse at center, var(--accent-soft), transparent 62%),
+    repeating-radial-gradient(circle at center, transparent 0 34px, color-mix(in srgb, var(--accent) 16%, transparent) 34px 35px);
+  opacity: 0.7;
+}
 .cert-stage .xp-ring {
-  width: min(264px, 68vw);
-  height: 392px;
-}
-.cert-stage .cert-inner { padding: 18px 16px 12px; }
-.cert-stage .cert-serial { margin-bottom: 10px; }
-.cert-stage .cert-seal { width: 34px; height: 44px; top: -4px; right: 10px; }
-.cert-stage .cert-logo {
-  width: 46px; height: 46px;
-  margin: 0 auto 10px;
-  font-size: 11px;
-  box-shadow: 0 0 0 2.5px var(--cert-paper), 0 0 0 4px rgba(232, 109, 34, 0.4), 0 5px 12px rgba(232, 109, 34, 0.3);
-}
-.cert-stage .cert-cap h4 { font-size: 15px; }
-.cert-face {
-  display: flex; flex-direction: column;
-  background: var(--cert-face);
-  border-radius: 16px;
-  padding: 6px;
-  box-shadow: var(--shadow-lg), 0 2px 8px rgba(40, 30, 20, 0.07);
+  position: absolute; left: 50%; top: 50%;
+  width: 0; height: 0;
   transform-style: preserve-3d;
+  will-change: transform;
+}
+/* .xp-card sets inset:0 — the helix ring is 0x0, so both axes must be
+   released here or every card collapses to a 1px sliver. */
+.cert-stage .cert-face {
+  position: absolute; left: 0; top: 0; right: auto; bottom: auto;
+  display: block;
+  width: min(520px, 72vw);
+  height: auto; padding: 0;
+  background: var(--cert-face); color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  opacity: 1; filter: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transition: none;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+.cert-stage .cert-face::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-position: var(--sh, 100%) 0;
+  mix-blend-mode: soft-light;
+}
+.cert-stage .cert-face.is-active {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--line-strong),
+    0 0 44px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.cert-stage .cert-inner {
+  display: block; height: auto;
+  border-radius: 0; background: transparent;
   backface-visibility: visible;
   -webkit-backface-visibility: visible;
 }
-.cert-inner {
-  position: relative;
-  display: flex; flex-direction: column;
-  height: 100%;
-  border-radius: 12px;
-  background: var(--panel);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.cert-photo {
-  position: relative;
-  display: grid; place-items: center;
-  padding: 14px;
-  aspect-ratio: 16 / 10;
-  background:
-    radial-gradient(120% 100% at 50% 0%, rgba(232, 109, 34, 0.06), transparent 60%),
-    var(--bg2);
+.cert-stage .cert-photo {
+  padding: 10px;
+  aspect-ratio: 1.45 / 1;
+  background: var(--bg2);
   border-bottom: 1px solid var(--line);
 }
-.cert-photo img.cert-img {
+.cert-stage .cert-photo img.cert-img {
   width: 100%; height: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #fff;
-  box-shadow: var(--shadow-md);
-}
-.cert-photo--paper { aspect-ratio: 16 / 9; }
-.cert-photo--paper .cert-logo {
-  width: 92px; height: 92px;
-  border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--grad); color: #fff;
-  font-family: var(--font-display); font-weight: 800; font-size: 20px;
-  letter-spacing: 0.5px;
-  box-shadow: 0 0 0 3px var(--cert-paper), 0 0 0 5px rgba(232, 109, 34, 0.4), 0 8px 20px rgba(232, 109, 34, 0.3);
-}
-.cert-cap {
-  flex: 1;
-  display: flex; flex-direction: column; gap: 3px;
-  padding: 14px 16px 13px;
-  text-align: left;
-  background: var(--cert-face);
-}
-.cert-cap h4 { font-family: var(--font-head); font-size: 15px; font-weight: 800; color: var(--text); }
-.cert-cap .cert-org { font-size: 11.5px; color: var(--muted); margin: 0; }
-.cert-meta-line {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
-  margin-top: 7px;
-}
-.cert-meta-line .cert-serial {
-  font-family: var(--font-display); font-size: 8.5px; letter-spacing: 1.4px;
-  color: var(--muted); margin: 0;
-}
-.cert-meta-line .cert-year { font-family: var(--font-display); font-size: 9px; letter-spacing: 1.4px; color: var(--accent-deep); }
-.cert-sep { color: var(--muted); opacity: 0.5; }
-.cert-cap .cert-cta {
-  align-self: flex-start;
-  display: inline-flex; align-items: center; gap: 4px;
-  margin-top: 9px;
-  font-size: 11.5px; font-weight: 700; color: var(--accent);
-  letter-spacing: 0.6px;
-  transition: gap 0.25s, color 0.25s;
-}
-.cert-cap .cert-cta:hover { gap: 8px; color: var(--accent-deep); }
-.cert-cap .cert-cta svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* desktop ring: fixed-but-responsive card width so the certificate image,
-   caption and back face stay comfortably readable */
-@media (min-width: 1290px) {
-  .cert-stage .cert-face { width: clamp(360px, 30vw, 560px); }
-  .cert-photo { padding: 18px; }
-}
-.cert-back {
-  position: absolute; inset: 8px;
-  border-radius: 10px;
-  padding: 16px 14px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  text-align: center;
-  background:
-    linear-gradient(165deg, rgba(255, 255, 255, 0.08), transparent 42%),
-    repeating-linear-gradient(45deg, rgba(232, 109, 34, 0.04) 0 2px, transparent 2px 9px),
-    var(--cert-face);
-  border: 1px solid rgba(232, 109, 34, 0.45);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-}
-.cert-back-ribbon {
-  font-family: var(--font-display); font-size: 8.5px;
-  letter-spacing: 2.6px; color: var(--accent);
-}
-.cert-back-hol { display: flex; gap: 6px; }
-.cert-back-hol i { width: 6px; height: 6px; border-radius: 50%; background: rgba(232, 109, 34, 0.5); }
-.cert-back-core { display: flex; flex-direction: column; gap: 5px; }
-.cert-back-id {
-  font-family: var(--font-display); font-size: 10px; letter-spacing: 1.8px;
-  color: var(--text);
-}
-.cert-back-name { font-family: var(--font-head); font-size: 16px; font-weight: 800; color: var(--accent); }
-.cert-back-org { font-size: 11px; color: var(--muted); }
-.cert-back-bars { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
-.cert-back-bars i {
-  display: block; height: 3px; border-radius: 99px;
-  background: color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.cert-back-bars i:nth-child(1) { width: 46px; }
-.cert-back-bars i:nth-child(2) { width: 92px; }
-.cert-back-bars i:nth-child(3) { width: 118px; }
-.cert-back-strip {
-  font-family: var(--font-display); font-size: 7.5px; letter-spacing: 2px;
-  color: var(--muted);
-}
-.cert-inner::before,
-.cert-inner::after {
-  content: '';
-  position: absolute;
-  width: 26px; height: 26px;
-  border-color: var(--accent);
-  border-style: solid;
-}
-.cert-inner::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
-.cert-inner::after { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
-
-.cert-seal {
-  position: absolute; top: -6px; right: 14px;
-  width: 42px; height: 54px;
-  filter: drop-shadow(0 3px 6px rgba(232, 109, 34, 0.35));
-  transition: transform 0.35s;
-}
-.cert-face:hover .cert-seal { transform: rotate(-8deg) scale(1.06); }
-
-.cert-proof-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
-  max-width: 1150px; margin: 0 auto; width: 100%;
-}
-.cert-proof-bar > div {
-  display: flex; flex-direction: column; gap: 2px;
-  padding: 16px 20px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
   box-shadow: var(--shadow-sm);
 }
-.cert-proof-bar span { font-size: 10px; letter-spacing: 2px; color: var(--muted); }
-.cert-proof-bar b { font-family: var(--font-display); font-size: 13px; letter-spacing: 1.6px; color: var(--accent); }
-.cert-proof-bar small { font-size: 11px; color: var(--muted); }
+.cert-stage .cert-cap {
+  display: block;
+  padding: 10px 14px 12px;
+  background: var(--cert-face); text-align: left;
+}
+.cert-stage .cert-cap h4 {
+  font-family: var(--font-head); font-size: 14px; font-weight: 800; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cert-stage .cert-cap .cert-org,
+.cert-stage .cert-serial,
+.cert-stage .cert-sep { color: var(--muted); }
+.cert-stage .cert-year { color: var(--accent); }
+.cert-stage .cert-meta-line { margin-top: 3px; gap: 6px; }
+.cert-stage .cert-cap .cert-cta { margin-top: 6px; color: var(--accent); font-size: 11px; }
 
+/* HUD — same typography and orange gradient as the site counters */
+.helix-hint {
+  position: absolute; top: 20px; left: 0; right: 0;
+  text-align: center; color: var(--muted);
+  font-family: var(--font-display); font-size: 10px;
+  letter-spacing: 2.6px; text-transform: uppercase;
+  z-index: 5; transition: opacity 0.5s;
+}
+.helix-info {
+  position: absolute; z-index: 5; pointer-events: none;
+  left: clamp(18px, 4vw, 56px);
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  max-width: min(70vw, 440px);
+  color: var(--text);
+}
+.helix-count {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1; font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.helix-count small {
+  font-size: 0.35em; color: var(--muted); font-weight: 500; margin-left: 0.3em;
+  background: none; -webkit-text-fill-color: var(--muted);
+}
+.helix-caption {
+  margin: 0.3rem 0 0; color: var(--text);
+  font-family: var(--font-head); font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 700;
+}
+.helix-sub { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.helix-cta {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 10px; padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: var(--panel); color: var(--accent);
+  font-size: 12px; font-weight: 600;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.helix-cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.helix-cta svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.helix-rail {
+  position: absolute; z-index: 6;
+  right: clamp(14px, 3vw, 36px); top: 20vh; bottom: 20vh;
+  width: 2px; background: var(--line);
+}
+.helix-rail i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--grad); }
+.helix-dots {
+  position: absolute; z-index: 7;
+  right: clamp(8px, 2vw, 28px); top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.helix-dots button {
+  width: 11px; height: 11px; padding: 0;
+  border-radius: 50%; border: 1.5px solid var(--accent);
+  background: var(--panel); cursor: pointer;
+}
+.helix-dots button.on { background: var(--grad); }
+.helix-dots button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .cert-stage { border-radius: 16px; }
+  .cert-stage .cert-face { width: 82vw; }
+  .helix-rail { display: none; }
+  .helix-dots { right: 6px; gap: 10px; }
+  .helix-dots button { width: 9px; height: 9px; }
+  .helix-info { left: 16px; bottom: 18px; max-width: 72vw; }
+}
+
+/* reduced motion — every credential stays upright and fully readable */
+.helix-static { height: auto !important; }
+.helix-static .cert-stage {
+  position: relative; height: auto; min-height: 0;
+  perspective: none; overflow: visible; border-radius: 16px;
+}
+.helix-static .cert-stage .xp-floor { display: none; }
+.helix-static .cert-stage .xp-ring {
+  position: relative; left: auto; top: auto;
+  width: 100%; height: auto;
+  transform: none !important;
+  display: grid; gap: 18px;
+}
+.helix-static .cert-stage .cert-face {
+  position: relative; left: auto; top: auto; right: auto; bottom: auto;
+  width: 100%; max-width: 640px; margin: 0 auto;
+  transform: none !important;
+  opacity: 1 !important; visibility: visible !important;
+}
+.helix-static .helix-info,
+.helix-static .helix-rail,
+.helix-static .helix-dots,
+.helix-static .helix-hint { display: none; }
 /* ============ AWARDS STRIP ============ */
 .awards-hud-tag {
   display: block;
@@ -1883,23 +1903,7 @@ footer {
   .xp-log-years { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .xp-log-years li { padding: 5px 9px; font-size: 9px; }
 
-  /* below large desktop: force cert ring + dossier cards into a clean,
-     non-overlapping stacked list (the 3D ring only runs at >=1290px) */
-  .xp-stage { height: auto; perspective: none; display: block; }
-  .xp-floor, .xp-hud { display: none; }
-  .xp-ring { width: 100%; height: auto; transform-style: flat; display: flex; flex-direction: column; gap: 18px; perspective: 1200px; }
-  .xp-card {
-    position: static;
-    opacity: 1; filter: none;
-    transform: none;
-    backface-visibility: visible;
-    transition: none;
-  }
   .xp-card .t-cta { margin-top: 16px; padding-top: 0; }
-  .cert-stage .xp-ring { width: 100%; height: auto; gap: 18px; perspective: 1200px; }
-  .cert-stage .cert-face:not(.is-active) { opacity: 1; filter: none; }
-  .cert-face { position: static; opacity: 1; filter: none; transform: none; backface-visibility: visible; transition: none; width: 100%; max-width: 640px; margin: 0 auto; }
-  .cert-face .cert-back { display: none; }
 
   .dos-card { position: relative; z-index: 2; }
   .dos-inner { perspective: none; }
@@ -1919,28 +1923,6 @@ footer {
   }
   .dos-field { grid-template-columns: 1fr; max-width: 620px; }
   .dos-card:nth-child(2), .dos-card:nth-child(3) { margin-top: 0; }
-}
-
-/* below large desktop: certificates always stack full-width, upright and
-   fully visible (only >=1290px gets the 3D auto-rotating ring) */
-@media (max-width: 1289px) {
-  .xp-stage { height: auto; perspective: none; display: block; }
-  .xp-floor, .xp-hud { display: none; }
-  .xp-ring { width: 100%; height: auto; transform-style: flat; display: flex; flex-direction: column; gap: 18px; perspective: 1200px; }
-  .cert-stage .xp-ring { width: 100%; height: auto; gap: 18px; perspective: 1200px; }
-  .xp-card {
-    position: static;
-    opacity: 1; filter: none;
-    transform: none;
-    backface-visibility: visible;
-    transition: none;
-  }
-  /* neutralize the desktop ring's dim/blur rule — on responsive every card
-     must stay fully sharp; opacity/transform are left to the GSAP scrub */
-  .cert-stage .cert-face:not(.is-active) { opacity: 1; filter: none; }
-  .cert-face { position: static; opacity: 1; filter: none; transform: none; backface-visibility: visible; transition: none; width: 100%; max-width: 640px; margin: 0 auto; }
-  .cert-face .cert-back { display: none; }
-  .cert-inner {	min-height: 0; }
 }
 
 @media (max-width: 860px) {
@@ -2238,12 +2220,5 @@ footer {
 [data-theme="dark"] .skill-bar-track { background: rgba(255, 255, 255, 0.08); }
 [data-theme="dark"] .model-fallback { color: rgba(233, 235, 245, 0.22); }
 [data-theme="dark"] .fixed-vr-frame { background: rgba(13, 16, 24, 0.75); }
-[data-theme="dark"] .cert-face {
-  background: var(--cert-face);
-  box-shadow: var(--shadow-lg), 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-[data-theme="dark"] .cert-inner {
-  border-color: rgba(255, 138, 61, 0.55);
-}
 [data-theme="dark"] .detail-panel { background: #10131c; }
 [data-theme="dark"] ::selection { background: rgba(255, 138, 61, 0.32); }
