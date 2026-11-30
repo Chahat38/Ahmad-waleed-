@@ -24,8 +24,8 @@ export function initCertHelix() {
   const dotsWrap = document.getElementById('certDots');
   const viewBtn = document.getElementById('certViewBtn');
 
-  const STEP = 38;   // degrees between certificates
-  const RISE = 54;   // vertical climb per certificate
+  const STEP = 22;   // degrees between certificates — tighter spiral, more cards in view
+  const RISE = 28;   // vertical climb per certificate
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const pad = n => String(n).padStart(2, '0');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,6 +48,41 @@ export function initCertHelix() {
     });
   }
   const dots = dotsWrap ? [...dotsWrap.children] : [];
+
+  /* Full index — every credential stays visible at once, outside the spiral. */
+  const indexWrap = document.getElementById('certIndex');
+  let indexCards = [];
+  if (indexWrap) {
+    indexWrap.innerHTML = '';
+    indexCards = cards.map((card, i) => {
+      const src = card.querySelector('.cert-img')?.getAttribute('src') || '';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cert-index-card';
+      b.setAttribute('aria-label', `Open ${data[i].title}`);
+
+      const thumb = document.createElement('span');
+      thumb.className = 'cert-index-thumb';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      thumb.appendChild(img);
+
+      const text = document.createElement('span');
+      text.className = 'cert-index-text';
+      const title = document.createElement('b');
+      title.textContent = data[i].title;
+      const meta = document.createElement('small');
+      meta.textContent = `${data[i].date} · ${data[i].issuer}`;
+      text.append(title, meta);
+
+      b.append(thumb, text);
+      b.addEventListener('click', () => openDetail(card));
+      indexWrap.appendChild(b);
+      return b;
+    });
+  }
 
   let target = 0, cur = 0, tx = 0, ty = 0, mx = 0, my = 0, last = -1, R = 0;
 
@@ -73,7 +108,7 @@ export function initCertHelix() {
   function layout() {
     const w = Math.min(520, innerWidth * (innerWidth < 640 ? 0.82 : 0.72));
     R = (w / (2 * Math.tan((STEP * Math.PI) / 360))) * 1.08;
-    wrap.style.height = `${(N - 1) * 110 + 100}vh`;
+    wrap.style.height = `${(N - 1) * 62 + 110}vh`;
   }
 
   function onScroll() {
@@ -126,8 +161,8 @@ export function initCertHelix() {
       const a = Math.abs(d);
       el.style.transform =
         `translate(-50%, -50%) rotateY(${i * STEP}deg) translateZ(${R}px) translateY(${i * RISE}px)`;
-      el.style.opacity = String(clamp(1 - a * 0.34, 0, 1));
-      el.style.visibility = a > 2.9 ? 'hidden' : 'visible';
+      el.style.opacity = String(clamp(1 - a * 0.14, 0.22, 1));
+      el.style.visibility = a > 6.2 ? 'hidden' : 'visible';
       el.style.setProperty('--sh', `${(50 - d * 70).toFixed(1)}%`);
       el.classList.toggle('is-active', i === active);
     });
@@ -140,6 +175,7 @@ export function initCertHelix() {
       if (capEl) capEl.textContent = data[active].title;
       if (subEl) subEl.textContent = `${data[active].issuer} · ${data[active].date}`;
       dots.forEach((d, i) => d.classList.toggle('on', i === active));
+      indexCards.forEach((c, i) => c.classList.toggle('on', i === active));
     }
     requestAnimationFrame(frame);
   }
