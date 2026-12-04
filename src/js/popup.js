@@ -53,13 +53,14 @@ export function initPopup() {
     }
 
     actionsEl.innerHTML = '';
-    if (d.link) {
+    const link = d.link || d.url || '';
+    if (link && !/^\/src\//.test(link)) {
       const a = document.createElement('a');
-      a.href = d.link;
+      a.href = link;
       a.target = '_blank';
       a.rel = 'noopener';
       a.className = 'btn btn-solid';
-      a.innerHTML = '<span>Open Link</span>';
+      a.innerHTML = '<span>Verify credential</span><svg viewBox="0 0 24 24" width="16" height="16" style="margin-left:6px;stroke:currentColor;fill:none;stroke-width:2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>';
       actionsEl.appendChild(a);
     }
     overlay.classList.add('open');
